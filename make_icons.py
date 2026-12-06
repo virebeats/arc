@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw
 
-BG, TEAL, WHITE = (10, 10, 15), (45, 224, 200), (255, 255, 255)
+BG, TEAL, WHITE = (21, 25, 30), (79, 209, 188), (236, 231, 220)
 S = 1024                      # draw big, then shrink for smooth edges
 cx, cy, R, T = 512, 470, 300, 110   # arch center, outer radius, thickness
 bottom = 790                  # where the arch legs end
