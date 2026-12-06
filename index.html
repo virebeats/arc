@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15191E">
+<meta name="theme-color" content="#F2F4F3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Arc">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -14,8 +14,8 @@
 <title>Arc</title>
 <style>
 :root{
-  --bg:#15191E; --raise:#1E2329; --line:#2B3139; --paper:#ECE7DC; --stone:#8D9296;
-  --teal:#4FD1BC; --sun:#F0B45A; --rose:#E88A8A;
+  --bg:#F2F4F3; --raise:#FFFFFF; --line:#E1E6E4; --paper:#1C2326; --stone:#6B7478;
+  --teal:#16917F; --sun:#D98B1C; --rose:#C8504F;
   --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
 }
@@ -36,7 +36,7 @@ textarea{font-size:14px;line-height:1.4;font-family:ui-monospace,Menlo,monospace
 header{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 2px 8px}
 .kicker{color:var(--stone);font-size:15px}
 h1{font:600 34px/1.1 var(--serif);letter-spacing:-.3px}
-.add{display:flex;align-items:center;gap:6px;background:var(--raise);border-radius:999px;padding:8px 14px 8px 11px;font-size:15px;font-weight:600}
+.add{display:flex;align-items:center;gap:6px;background:var(--raise);box-shadow:0 0 0 1px var(--line);border-radius:999px;padding:8px 14px 8px 11px;font-size:15px;font-weight:600}
 .add svg{width:16px;height:16px;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round}
 
 /* sections */
@@ -57,12 +57,12 @@ h2{font:600 20px/1.2 var(--serif)}
 @media (prefers-reduced-motion:reduce){.intro .fill{animation:none}}
 
 /* grouped lists */
-.group{background:var(--raise);border-radius:14px;overflow:hidden}
+.group{background:var(--raise);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .row{display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 16px}
 .row+.row{border-top:1px solid var(--line)}
 .chk{width:26px;height:26px;flex:none;border-radius:50%;border:1.75px solid var(--c);display:flex;align-items:center;justify-content:center;transition:background-color .18s}
 .chk.on{background:var(--c)}
-.chk.on::after{content:"";width:7px;height:12px;border:solid var(--bg);border-width:0 2.2px 2.2px 0;transform:translateY(-1.5px) rotate(45deg)}
+.chk.on::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:translateY(-1.5px) rotate(45deg)}
 .name{flex:1;min-width:0;font-size:17px;overflow-wrap:break-word}
 .done .name{color:var(--stone)}
 .time{font:15px var(--serif);color:var(--stone);font-variant-numeric:tabular-nums}
@@ -72,14 +72,14 @@ h2{font:600 20px/1.2 var(--serif)}
 .drops{display:flex;justify-content:space-between;padding:0 2px}
 .drop{padding:3px}
 .drop svg{display:block;width:24px;height:31px}
-.seg{display:flex;background:var(--raise);border-radius:12px;padding:3px}
+.seg{display:flex;background:#E4E8E6;border-radius:12px;padding:3px}
 .seg button{flex:1;padding:9px 0;border-radius:9px;font-size:14px;color:var(--stone)}
-.seg button.on{background:#323A43;color:var(--paper);font-weight:600}
+.seg button.on{background:var(--raise);color:var(--paper);font-weight:600;box-shadow:0 1px 3px rgba(28,35,38,.12)}
 
 /* week */
 .days{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .days::-webkit-scrollbar{display:none}
-.day{flex:0 0 236px;scroll-snap-align:center;background:var(--raise);border-radius:14px;border:1px solid transparent;padding-top:14px}
+.day{flex:0 0 236px;scroll-snap-align:center;background:var(--raise);border-radius:14px;border:1px solid var(--line);padding-top:14px}
 .day.today{border-color:var(--teal)}
 .dayhead{display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px 10px}
 .dname{font:600 19px var(--serif)}
@@ -105,19 +105,19 @@ h2{font:600 20px/1.2 var(--serif)}
 .link.del{color:var(--stone)}
 .link.del.confirm{color:var(--rose);font-weight:600}
 .prose{color:var(--stone);font-size:15px;max-width:34em}
-.btn{background:var(--teal);color:var(--bg);font-weight:600;padding:12px 20px;border-radius:12px}
-.quiet{background:var(--raise);font-weight:600;padding:12px 20px;border-radius:12px}
+.btn{background:var(--teal);color:#fff;font-weight:600;padding:12px 20px;border-radius:12px}
+.quiet{background:var(--raise);box-shadow:0 0 0 1px var(--line);font-weight:600;padding:12px 20px;border-radius:12px}
 .note{color:var(--teal);font-size:14px;margin-top:12px;min-height:20px}
 
 /* tab bar */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding:7px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(21,25,30,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;padding:7px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(242,244,243,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;font-size:11px;color:var(--stone)}
 nav button.on{color:var(--paper)}
 nav button.on svg{stroke:var(--teal)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* sheet */
-#scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim{position:fixed;inset:0;z-index:20;background:rgba(28,35,38,.35);opacity:0;pointer-events:none;transition:opacity .25s}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:92vh;overflow-y:auto;background:var(--raise);border-radius:22px 22px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .sheet-open #scrim{opacity:1;pointer-events:auto}
 .sheet-open #sheet{transform:none}
@@ -130,7 +130,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .trow .quiet{background:var(--bg);white-space:nowrap}
 .pills,.swatches{display:flex;justify-content:space-between}
 .pill{width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--stone);font-weight:600}
-.pill.on{background:var(--teal);color:var(--bg)}
+.pill.on{background:var(--teal);color:#fff}
 .sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--raise);box-shadow:0 0 0 2px transparent}
 .sw.on{box-shadow:0 0 0 2px var(--paper)}
 .err{color:var(--rose);font-size:14px;min-height:20px;margin-top:14px}
@@ -153,10 +153,11 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 (function () {
 'use strict';
 const KEY = 'arc-data';
-const BG = '#15191E', LINE = '#2B3139', TEAL = '#4FD1BC', SUN = '#F0B45A', STONE = '#8D9296';
-const COLORS = ['#4FD1BC', '#7AA7E8', '#E88A8A', '#E9B25F', '#A99BE0', '#8CC79A'];
-// colours from the first version of Arc, mapped to their softer replacements
-const OLD = { '#2de0c8': '#4FD1BC', '#5b8cff': '#7AA7E8', '#ff6b8b': '#E88A8A', '#ffb547': '#E9B25F', '#a78bfa': '#A99BE0', '#5ee07a': '#8CC79A' };
+const BG = '#F2F4F3', LINE = '#E1E6E4', TEAL = '#22A892', SUN = '#E39A2D', STONE = '#6B7478';
+const COLORS = ['#22A892', '#4A7FD0', '#D9635F', '#D99A2B', '#8A72D1', '#5FA470'];
+// colours from earlier versions of Arc, mapped to their softer replacements
+const OLD = { '#2de0c8': COLORS[0], '#5b8cff': COLORS[1], '#ff6b8b': COLORS[2], '#ffb547': COLORS[3], '#a78bfa': COLORS[4], '#5ee07a': COLORS[5],
+  '#4fd1bc': COLORS[0], '#7aa7e8': COLORS[1], '#e88a8a': COLORS[2], '#e9b25f': COLORS[3], '#a99be0': COLORS[4], '#8cc79a': COLORS[5] };
 const MOODS = ['Heavy', 'Low', 'Okay', 'Good', 'Bright'];
 const DL = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -278,7 +279,7 @@ function row(k, h) {
     `<span class="chk${d ? ' on' : ''}" style="--c:${esc(h.color)}"></span>` +
     `<span class="name">${esc(h.name)}</span>${h.time ? `<span class="time">${fmt(h.time)}</span>` : ''}</div>`;
 }
-const drop = on => `<svg viewBox="0 0 24 31"><path d="M12 2.5S3.5 13.5 3.5 19.5a8.5 8.5 0 0 0 17 0C20.5 13.5 12 2.5 12 2.5z" fill="${on ? TEAL : 'none'}" stroke="${on ? TEAL : '#3C434C'}" stroke-width="1.8"/></svg>`;
+const drop = on => `<svg viewBox="0 0 24 31"><path d="M12 2.5S3.5 13.5 3.5 19.5a8.5 8.5 0 0 0 17 0C20.5 13.5 12 2.5 12 2.5z" fill="${on ? TEAL : 'none'}" stroke="${on ? TEAL : '#C5CDCA'}" stroke-width="1.8"/></svg>`;
 const addBtn = '<button class="add" data-act="add"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Add</button>';
 
 // ---------- views ----------

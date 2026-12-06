@@ -1,5 +1,5 @@
-// Bump this name (arc-v2, arc-v3...) whenever you upload changed files.
-const CACHE = 'arc-v2';
+// Bump this name (arc-v3, arc-v3...) whenever you upload changed files.
+const CACHE = 'arc-v3';
 const FILES = ['./', './index.html', './manifest.json', './sw.js', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 // Safari refuses redirected responses from a service worker, so store a clean copy.
