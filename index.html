@@ -394,6 +394,7 @@ function closeSheet() {
   document.body.classList.remove('sheet-open');
   form = null;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if (reloadPending) location.reload();
 }
 function saveForm() {
   const name = $('#fn').value.trim(), tv = $('#ft').value || '', err = $('#ferr');
@@ -461,9 +462,20 @@ window.addEventListener('pageshow', render);
 
 render();
 
+// Offline support, plus automatic updates: when a new version finishes downloading,
+// the page reloads once to show it (waiting until the add/edit sheet is closed).
+let reloadPending = false;
+function reloadForUpdate() { if (form) { reloadPending = true; return; } location.reload(); }
 try {
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+    const sw = navigator.serviceWorker, hadController = !!sw.controller;
+    let reloaded = false;
+    sw.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; reloadForUpdate(); } });
+    window.addEventListener('load', () => {
+      sw.register('sw.js').then(reg => {
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+      }).catch(() => {});
+    });
   }
 } catch (e) {}
 })();
